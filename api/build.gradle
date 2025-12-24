@@ -1,0 +1,7 @@
+plugins {
+    id 'java-library'
+}
+
+group = 'edu.curtin.gameapi'
+version = '1.0.0'
+

@@ -1,0 +1,24 @@
+plugins {
+    id 'application'
+}
+
+group = 'edu.curtin.game'
+version = '1.0.0'
+
+dependencies {
+    implementation project(':api')
+    implementation project(':dsl')
+    runtimeOnly project(':plugins:teleport')
+    runtimeOnly project(':plugins:penalty')
+    runtimeOnly project(':plugins:reveal')
+    runtimeOnly 'org.python:jython-standalone:2.7.3'
+}
+
+application {
+    mainClass = 'edu.curtin.game.Main'
+}
+
+run {
+    workingDir = rootProject.projectDir
+    standardInput = System.in
+}

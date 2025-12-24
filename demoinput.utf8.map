@@ -1,0 +1,73 @@
+size (10,10)
+start (0,0)
+goal (9,9)
+
+item "Wooden Sword" {
+    at (0,1), (2,2)
+    message "Use wisely."
+}
+
+item "French Toast" {
+    at (1,4)
+    message "Yummy."
+}
+
+item "Cafè Key" {
+    at (2,7)
+    message "I might need this."
+}
+
+item "PenaltyPass" {
+    at (4,2)
+    message "Get yourself out of trouble."
+}
+
+obstacle {
+    at (3,3), (4,4)
+    requires "Wooden Sword", "Cafè Key"
+}
+
+obstacle {
+    at (5,8)
+    requires "French Toast"
+}
+
+obstacle {
+    at (8,9), (9,8)
+    requires "Secret Token"
+}
+
+plugin edu.curtin.gameplugins.Teleport
+plugin edu.curtin.gameplugins.Penalty
+plugin edu.curtin.gameplugins.Reveal
+
+script !{
+
+# Prize counter: items + obstacle traversals; add item at total==5
+items = 0
+traversals = 0
+granted = False
+seen_obstacles = dict()
+
+def on_move(r, c):
+    global traversals, granted
+    key = str(r) + "," + str(c)
+    if api.hasObstacleAt(r, c) and (key not in seen_obstacles):
+        seen_obstacles[key] = True
+        traversals += 1
+        _maybe_grant()
+
+def on_acquire(name):
+    global items
+    items += 1
+    _maybe_grant()
+
+def _maybe_grant():
+    global items, traversals, granted
+    if (not granted) and ((items + traversals) >= 5):
+        api.addItemToInventory("Secret Token")
+        granted = True
+
+def on_action():
+    print("Stats - items:", items, "traversals:", traversals, "granted:", granted)
+}

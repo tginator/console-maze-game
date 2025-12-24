@@ -1,0 +1,60 @@
+size (14,3)
+start (1,0)
+goal (11,1)
+plugin Zqt.oYXl.BF
+
+plugin EksG.nUDZ.IynCh
+
+obstacle {
+  at (4,2), (13,1)
+  requires "white shield<}", "scuffed purple crown"
+}
+
+item "scuffed purple crown" {
+  at (11,1), (0,0)
+  message "N&g"
+}
+
+plugin HPzj.MgA.LOww
+
+script !{
+2Tr;bBW ?fmF/#mwhr@HG\EJI8
+0zv/ ?W1w4|RdBQ<A`lm91uHn9,6YUp
+}
+
+plugin rfIK.sEFKk.bDyC
+
+obstacle {
+  at (1,0), (12,2)
+  requires "blue map"
+}
+
+script !{
+\9`;CGQ~eOnKji>^bWE=d
+5{f-jPa
+}
+
+plugin pvfk.vidB.tAFfx
+
+plugin edxHW.Xpg.gE.dkHuH.ce.yhGxU
+
+obstacle {
+  at (2,2), (1,2), (9,0), (10,1)
+  requires "scuffed purple crown", "blue map", "white shield<}"
+}
+
+obstacle {
+  at (8,1), (11,2), (7,2)
+  requires "blue map", "white shield<}", "scuffed purple crown"
+}
+
+item "white shield<}" {
+  at (13,2)
+  message "vEecAK0p"
+}
+
+item "blue map" {
+  at (7,0), (3,0)
+  message ";LjJrhzJ"
+}
+

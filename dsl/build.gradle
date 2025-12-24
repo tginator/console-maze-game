@@ -1,0 +1,25 @@
+plugins {
+    id 'java-library'
+    id 'antlr'
+}
+
+group = 'edu.curtin.gamedsl'
+version = '1.0.0'
+
+dependencies {
+    antlr 'org.antlr:antlr4:4.13.1'
+    implementation 'org.antlr:antlr4-runtime:4.13.1'
+}
+
+tasks.generateGrammarSource {
+    arguments += ['-visitor', '-long-messages']
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs += files("$buildDir/generated-src/antlr/main")
+        }
+    }
+}
+

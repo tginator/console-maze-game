@@ -1,0 +1,11 @@
+plugins {
+    id 'java-library'
+}
+
+group = 'edu.curtin.gameplugins'
+version = '1.0.0'
+
+dependencies {
+    implementation project(':api')
+}
+
